@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="자동완성에서 자율 에이전트까지 — 2017~2026 에이전틱 코딩 발전 연표">
+<title>에이전틱 코딩 연표</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Zilla+Slab:wght@500;600;700&display=swap">
+
+<style>
+:root{
+  --paper:#F4F6F5;
+  --surface:#FFFFFF;
+  --ink:#16211F;
+  --muted:#5B6B68;
+  --faint:#8A9A96;
+  --accent:#0B6E63;
+  --accent-soft:#E2EFEC;
+  --clay:#9C4A2F;
+  --rule:#D6DDDA;
+  --rule-strong:#B9C5C1;
+  --shadow:0 1px 2px rgba(22,33,31,.05), 0 8px 24px -16px rgba(22,33,31,.25);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1614;
+    --surface:#141F1D;
+    --ink:#DCE5E2;
+    --muted:#93A29E;
+    --faint:#74837F;
+    --accent:#4FBAA8;
+    --accent-soft:#16302C;
+    --clay:#D08360;
+    --rule:#253330;
+    --rule-strong:#33443F;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1614;
+  --surface:#141F1D;
+  --ink:#DCE5E2;
+  --muted:#93A29E;
+  --faint:#74837F;
+  --accent:#4FBAA8;
+  --accent-soft:#16302C;
+  --clay:#D08360;
+  --rule:#253330;
+  --rule-strong:#33443F;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.prose{max-width:64ch}
+
+/* ---------- masthead ---------- */
+.masthead{border-bottom:1px solid var(--rule);padding:72px 0 40px}
+.kicker{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 20px;font-weight:500;
+}
+h1{
+  font-family:"IBM Plex Sans KR",sans-serif;
+  font-weight:700;font-size:clamp(2rem,5.2vw,3.1rem);
+  line-height:1.18;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance;
+}
+.years{
+  font-family:"Zilla Slab",Georgia,serif;font-weight:600;
+  font-size:clamp(1.1rem,2.4vw,1.4rem);color:var(--clay);
+  letter-spacing:.02em;margin:0 0 28px;
+}
+.standfirst{font-size:1.06rem;color:var(--muted);margin:0;max-width:60ch}
+
+/* ---------- era nav ---------- */
+.eranav{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);
+}
+.eranav ol{
+  display:flex;gap:2px;list-style:none;margin:0;padding:0;
+  overflow-x:auto;scrollbar-width:thin;
+}
+.eranav a{
+  display:block;white-space:nowrap;padding:11px 14px;
+  font-family:"IBM Plex Mono",monospace;font-size:.74rem;
+  letter-spacing:.04em;color:var(--muted);text-decoration:none;
+  border-bottom:2px solid transparent;
+}
+.eranav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.eranav a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.eranav b{color:var(--clay);font-family:"Zilla Slab",serif;font-weight:700;margin-right:6px}
+
+/* ---------- sections ---------- */
+section{padding:64px 0;border-bottom:1px solid var(--rule)}
+.sechead{
+  font-family:"IBM Plex Mono",monospace;font-size:.72rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
+  margin:0 0 14px;font-weight:500;
+}
+h2{font-size:clamp(1.4rem,3vw,1.85rem);font-weight:700;line-height:1.3;margin:0 0 24px;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:1.12rem;font-weight:600;margin:40px 0 12px}
+p{margin:0 0 18px}
+strong{font-weight:600;color:var(--ink)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+a:hover{border-bottom-color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+
+/* ---------- era chapter ---------- */
+.era{padding:64px 0;border-bottom:1px solid var(--rule)}
+.era-head{display:grid;grid-template-columns:auto 1fr;gap:0 22px;align-items:start;margin-bottom:8px}
+.era-num{
+  font-family:"Zilla Slab",Georgia,serif;font-weight:700;
+  font-size:clamp(2.6rem,7vw,4.2rem);line-height:.85;color:var(--clay);
+  font-variant-numeric:tabular-nums;
+}
+.era-name{font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;margin:0;line-height:1.25;letter-spacing:-.01em}
+.era-span{
+  font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--faint);
+  letter-spacing:.03em;margin:6px 0 0;
+}
+.qa{
+  margin:26px 0 0;padding:22px 24px;border-left:3px solid var(--accent);
+  background:var(--accent-soft);border-radius:0 6px 6px 0;
+}
+.q{font-size:1.14rem;font-weight:600;margin:0 0 10px;line-height:1.5;text-wrap:balance}
+.q::before{content:"Q. ";font-family:"Zilla Slab",serif;color:var(--accent);font-weight:700}
+.a{margin:0;color:var(--muted);font-size:.97rem}
+.a::before{content:"A. ";font-family:"Zilla Slab",serif;color:var(--clay);font-weight:700}
+.era-intro{margin-top:26px;color:var(--muted);max-width:66ch;font-size:.97rem}
+
+/* ---------- entries ---------- */
+.entries{margin-top:34px;border-top:1px solid var(--rule-strong)}
+.entry{
+  display:grid;grid-template-columns:118px 1fr;gap:0 26px;
+  padding:20px 0;border-bottom:1px solid var(--rule);
+}
+.entry:hover{background:color-mix(in srgb,var(--accent) 3%,transparent)}
+.e-date{
+  font-family:"IBM Plex Mono",monospace;font-size:.79rem;font-weight:500;
+  color:var(--accent);font-variant-numeric:tabular-nums;padding-top:3px;letter-spacing:-.01em;
+}
+.e-title{font-weight:600;margin:0 0 6px;line-height:1.5}
+.e-why{margin:0 0 8px;color:var(--muted);font-size:.94rem}
+.e-links{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.e-links a{
+  font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.02em;
+  padding:3px 9px;border:1px solid var(--rule-strong);border-radius:4px;
+  color:var(--muted);border-bottom:1px solid var(--rule-strong);
+}
+.e-links a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;margin:0 0 8px;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{
+  font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--faint);font-weight:500;
+  background:color-mix(in srgb,var(--accent) 4%,var(--surface));
+}
+tbody tr:last-child td{border-bottom:none}
+td.num{
+  font-family:"Zilla Slab",serif;font-weight:700;color:var(--clay);
+  font-variant-numeric:tabular-nums;width:1%;white-space:nowrap;
+}
+td.term{font-weight:600;width:22%;min-width:150px}
+
+/* ---------- reading list ---------- */
+.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+.steps li{
+  counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:0 20px;
+  padding:18px 0;border-bottom:1px solid var(--rule);
+}
+.steps li::before{
+  content:counter(s);font-family:"Zilla Slab",serif;font-weight:700;font-size:1.5rem;
+  color:var(--clay);line-height:1.2;font-variant-numeric:tabular-nums;
+}
+.steps h4{margin:0 0 5px;font-size:1rem;font-weight:600}
+.steps p{margin:0;color:var(--muted);font-size:.94rem}
+
+/* ---------- note ---------- */
+.note{
+  background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:24px 26px;box-shadow:var(--shadow);
+}
+.note ul{margin:0;padding-left:20px}
+.note li{margin-bottom:11px;color:var(--muted);font-size:.93rem}
+.note li:last-child{margin-bottom:0}
+.note b{color:var(--ink)}
+
+/* ---------- explanatory figures ---------- */
+.timeline-figure{
+  margin:32px 0 0;border:1px solid var(--rule);border-radius:8px;
+  overflow:hidden;background:#F4F6F5;box-shadow:var(--shadow);scroll-margin-top:72px;
+}
+.timeline-figure img{display:block;width:100%;height:auto;background:#F4F6F5}
+.concept-visual td{padding:0;background:var(--paper)}
+.concept-visual .timeline-figure{margin:20px 16px 28px}
+
+footer{padding:44px 0 72px;color:var(--faint);font-size:.84rem}
+footer p{margin:0 0 6px}
+
+@media (max-width:720px){
+  .entry{grid-template-columns:1fr;gap:6px}
+  .e-date{padding-top:0}
+  .era-head{grid-template-columns:1fr;gap:6px}
+  .era-num{font-size:2.4rem}
+  .steps li{grid-template-columns:1fr;gap:4px}
+  .steps li::before{font-size:1.2rem}
+  section,.era{padding:44px 0}
+  .concept-visual .timeline-figure{
+    width:calc(100vw - 68px);max-width:100%;margin:14px 10px 20px;
+  }
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">에이전트 코딩 입문 · 학습용 연표</p>
+    <h1>자동완성에서 자율 에이전트까지</h1>
+    <p class="years">2017 — 2026</p>
+    <p class="standfirst">9년 동안 무엇이 바뀌었는가. 45개의 사건을 6개의 시대로 묶고, 각 시대가 답하려 했던 질문을 앞에 세웠다. 링크는 모두 1차 출처를 우선했다.</p>
+    <figure class="timeline-figure" id="visual-cover">
+      <img src="assets/01-cover-banner.png" width="1536" height="512" alt="자동완성에서 자율 에이전트로 이동하는 2017–2026 연표 배너" decoding="async" fetchpriority="high">
+    </figure>
+  </div>
+</header>
+
+<nav class="eranav" aria-label="시대 바로가기">
+  <div class="wrap">
+    <ol>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#era1"><b>1</b>전사(前史)</a></li>
+      <li><a href="#era2"><b>2</b>조수석의 시대</a></li>
+      <li><a href="#era3"><b>3</b>대화와 자율성 실험</a></li>
+      <li><a href="#era4"><b>4</b>측정의 시대</a></li>
+      <li><a href="#era5"><b>5</b>거주지 이동</a></li>
+      <li><a href="#era6"><b>6</b>정산과 제도화</a></li>
+      <li><a href="#reading">읽는 순서</a></li>
+      <li><a href="#concepts">핵심 개념</a></li>
+      <li><a href="#open">미해결 문제</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+
+<section id="summary">
+  <div class="wrap">
+    <p class="sechead">한 문단 요약</p>
+    <div class="prose">
+      <p>이 이야기는 <strong>“AI가 코드를 대신 타이핑해준다”에서 “AI가 작업을 통째로 맡아 결과물을 제출한다”로 넘어간 9년의 기록</strong>이다. 2017년 Transformer가 “다음 토큰을 맞힌다”는 단순한 목표만으로 거대 신경망을 키울 길을 열었고, 그 모델을 GitHub 코드로 길들이자 커서 옆에서 다음 줄을 제안하는 자동완성(Copilot)이 나왔다.</p>
+      <p>2022년 ChatGPT가 여기에 <strong>대화</strong>를 붙이고, Code Interpreter가 <strong>실행</strong>을 붙이는 순간 결정적 변화가 일어난다 — 모델이 코드를 쓰고, 직접 돌려보고, 에러를 읽고, 스스로 고치는 루프가 생긴 것이다. 2023년의 AutoGPT 열풍은 “목표만 주면 다 한다”는 완전 자율을 시도했다가 오차 누적·환각·무한 루프로 좌초했고, 업계는 그 실패에서 <strong>좁은 범위 + 검증 가능한 결과 + 사람의 개입 지점</strong>이라는 제약 조건을 뽑아냈다.</p>
+      <p>2024년에는 SWE-bench라는 공용 자와 ACI(에이전트용 도구 설계)라는 원리가 정립되며 성능이 반년 만에 3배로 뛰었고, 2025년에는 에이전트가 IDE와 터미널과 리포지토리로 거주지를 옮기고 MCP라는 표준 케이블로 세상과 연결됐다.</p>
+      <p>그리고 2026년 현재, 병목은 더 이상 코드를 쓰는 일이 아니다 — <strong>그럴듯해 보이는 산출물을 값싸고 확실하게 검증하는 일</strong>이다. 채택률은 84~90%에 도달했지만 정확성을 신뢰한다는 응답은 29%, 보안 통과율은 2년째 56%에서 멈춰 있다. 초심자가 붙잡을 실은 하나다: <strong>자율성이 올라간 만큼, 검증 장치가 그만큼 따라 올라갔는가.</strong></p>
+    </div>
+
+    <figure class="timeline-figure" id="visual-autonomy-gap">
+      <img src="assets/02-autonomy-verification-gap.png" width="1536" height="864" alt="자율성은 빠르게 상승하지만 검증 장치는 뒤처져 간격이 벌어지는 개념도" loading="lazy" decoding="async">
+    </figure>
+
+    <h3>시대 구분 — 각 시대를 규정한 질문</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>시대</th><th>기간</th><th>이 시대의 질문</th><th>시대가 내놓은 답</th></tr></thead>
+        <tbody>
+          <tr><td class="term">제1기 · 전사(前史)</td><td>2017.06 ~ 2021.06</td><td><strong>“언어모델이 코드를 쓸 수 있는가?”</strong></td><td>쓸 수 있다. 코드는 특별한 텍스트일 뿐이고, 범용 언어모델을 GitHub 코드로 파인튜닝하면 된다</td></tr>
+          <tr><td class="term">제2기 · 조수석의 시대</td><td>2021.06 ~ 2022.11</td><td><strong>“그 제안을 받아써도 되는가?”</strong></td><td>빨라지긴 한다(55%). 그러나 약 40%가 취약하고, 학습 코드를 그대로 뱉으며, 소송이 따라온다</td></tr>
+          <tr><td class="term">제3기 · 대화와 자율성 실험</td><td>2022.11 ~ 2023.12</td><td><strong>“말로 시키면 스스로 해내는가?”</strong></td><td>대화와 실행은 성공, 완전 자율은 실패. 자율성을 버리고 <strong>검증 가능한 좁은 트랙(코딩)</strong>으로 수렴</td></tr>
+          <tr><td class="term">제4기 · 측정의 시대</td><td>2024.01 ~ 2024.10</td><td><strong>“무엇을 근거로 맡길 것인가?”</strong></td><td>데모가 아니라 벤치마크, 그리고 벤치마크 자체도 수리해가며. 성능은 모델이 아니라 <strong>모델+하네스</strong>의 산물</td></tr>
+          <tr><td class="term">제5기 · 거주지 이동</td><td>2024.10 ~ 2025.06</td><td><strong>“에이전트는 어디에 살고 무엇에 연결되는가?”</strong></td><td>에디터·터미널·리포지토리에 살고, MCP라는 공용 규격으로 세상에 붙는다</td></tr>
+          <tr><td class="term">제6기 · 정산과 제도화</td><td>2025.07 ~ 2026</td><td><strong>“그 결과를 어떻게 믿고 누가 책임지는가?”</strong></td><td>아직 미해결. 검증세·유지보수 갭·보안 정체가 청구서로 도착했고, 규약과 검증 장치를 만드는 중</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:.9rem;margin-top:14px">제5기와 제6기는 시간적으로 겹친다. 도구가 퍼져나가는 바로 그 기간에 첫 청구서가 도착하기 시작했기 때문이다.</p>
+  </div>
+</section>
+
+<article class="era" id="era1">
+  <div class="wrap">
+    <div class="era-head">
+      <div class="era-num">1</div>
+      <div>
+        <h2 class="era-name">전사(前史) — 코드도 언어인가?</h2>
+        <p class="era-span">2017.06 → 2021.06</p>
+      </div>
+    </div>
+    <div class="qa">
+      <p class="q">언어모델이 코드를 쓸 수 있는가?</p>
+      <p class="a">쓸 수 있다. 코드는 특별한 텍스트일 뿐이고, 범용 언어모델을 GitHub 코드로 파인튜닝하면 된다.</p>
+    </div>
+    <p class="era-intro">아직 AI는 코드를 ‘쓰지’ 않는다. 통계적으로 다음 조각을 맞힐 뿐이다. 이 시기의 핵심 이동은 <strong>“코드를 분석하는 AI” → “코드를 작성하는 언어모델”</strong>이다. 학계 쪽 이정표로 자연어와 코드를 한 모델에서 함께 사전학습한 <a href="https://arxiv.org/abs/2002.08155">CodeBERT</a>(2020-02)가 “코드는 또 하나의 언어”라는 전제를 표준으로 굳혔다.</p>
+
+    <div class="entries">
+      <div class="entry">
+        <div class="e-date">2017-06-12</div>
+        <div>
+          <p class="e-title">Transformer 논문 “Attention Is All You Need”</p>
+          <p class="e-why">순환·합성곱을 버리고 어텐션만으로 시퀀스를 처리. 이후 모든 코드 생성 모델이 이 아키텍처 위에 올라간다 — 서사의 0번지.</p>
+          <p class="e-links"><a href="https://arxiv.org/abs/1706.03762">arXiv</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2018-05-07</div>
+        <div>
+          <p class="e-title">Microsoft, Visual Studio IntelliCode 발표</p>
+          <p class="e-why">“AI 자동완성”이 대형 IDE에 처음 정식 기능으로. 다만 <strong>다음에 쓸 API를 추천</strong>하는 수준 — 코드를 ‘쓰는’ 게 아니라 ‘순위를 매기는’ 단계.</p>
+          <p class="e-links"><a href="https://devblogs.microsoft.com/visualstudio/introducing-visual-studio-intellicode/">DevBlogs</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2019-02-14</div>
+        <div>
+          <p class="e-title">OpenAI, GPT-2(1.5B) 공개 및 단계적 릴리스</p>
+          <p class="e-why">“다음 단어 맞히기”만 시켰는데 범용 생성 능력이 나온다는 증명. “언어모델이 코드도 쓸 수 있지 않을까”의 직접적 출발점.</p>
+          <p class="e-links"><a href="https://openai.com/index/better-language-models/">OpenAI</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2019-07-18</div>
+        <div>
+          <p class="e-title">Deep TabNine — GPT-2를 GitHub 약 200만 파일로 파인튜닝</p>
+          <p class="e-why"><strong>범용 LLM을 코드에 파인튜닝한다</strong>는 지금의 레시피를 Copilot보다 2년 먼저 상용화. 규칙 기반 → 언어모델 기반 자동완성의 분기점.</p>
+          <p class="e-links"><a href="https://syncedreview.com/2019/07/18/deep-tabnine-a-powerful-ai-code-autocompleter-for-developers/">Synced</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2020-05-28</div>
+        <div>
+          <p class="e-title">GPT-3 논문 “Language Models are Few-Shot Learners” (175B)</p>
+          <p class="e-why">파인튜닝 없이 프롬프트 예시만으로 과제 수행. “모델을 새로 학습시키는 대신 <strong>말로 시킨다</strong>”가 표준이 됨 — 에이전틱 코딩의 인터페이스 조상. 이듬해 API 공개로 거대 모델이 <strong>제품 부품</strong>이 된다.</p>
+          <p class="e-links"><a href="https://arxiv.org/abs/2005.14165">arXiv</a><a href="https://openai.com/index/openai-api/">OpenAI API</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="era" id="era2">
+  <div class="wrap">
+    <div class="era-head">
+      <div class="era-num">2</div>
+      <div>
+        <h2 class="era-name">조수석의 시대 — 제안을 받아써도 되는가?</h2>
+        <p class="era-span">2021.06 → 2022.11</p>
+      </div>
+    </div>
+    <div class="qa">
+      <p class="q">그 제안을 받아써도 되는가?</p>
+      <p class="a">빨라지긴 한다(55%). 그러나 약 40%가 취약하고, 학습 코드를 그대로 뱉으며, 소송이 따라온다.</p>
+    </div>
+    <p class="era-intro">AI가 코드를 쓴다는 사실이 증명되고, <strong>동시에 그 대가가 전부 드러난</strong> 시기. 저작권·보안·과신이라는 세 갈래 반작용이 프리뷰 직후부터 시작된다. 이때의 AI는 어디까지나 조수석에 앉아 문장을 완성해줄 뿐, 파일을 고치거나 명령을 실행하지 않는다.</p>
+
+    <div class="entries">
+      <div class="entry">
+        <div class="e-date">2021-06-29</div>
+        <div>
+          <p class="e-title">GitHub Copilot 테크니컬 프리뷰 (“your AI pair programmer”)</p>
+          <p class="e-why">LLM이 에디터 안으로 들어온 최초의 대중적 사건. “AI 페어 프로그래머”라는 말과 인라인 자동완성 UX가 이때 표준이 됨. 프리뷰 하루 뒤 GitHub 스스로 학습 코드를 그대로 뱉는 recitation 비율을 측정·공개하며 저작권 논쟁이 시작된다.</p>
+          <p class="e-links"><a href="https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/">GitHub Blog</a><a href="https://github.blog/2021-06-30-github-copilot-research-recitation/">recitation 연구</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2021-07-07</div>
+        <div>
+          <p class="e-title">Codex 논문 + HumanEval 벤치마크 공개</p>
+          <p class="e-why">Copilot의 엔진을 논문으로 공개. HumanEval에서 Codex 28.8% vs GPT-3 0%(100회 샘플 시 70.2%)로 코드 파인튜닝의 효과와 <strong>기능적 정확성 평가법</strong>을 동시에 정립. “여러 번 뽑아 고른다”는 오늘날 에이전트 전략의 씨앗.</p>
+          <p class="e-links"><a href="https://arxiv.org/abs/2107.03374">arXiv</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2021-08-20</div>
+        <div>
+          <p class="e-title">보안 논문 “Asleep at the Keyboard?”</p>
+          <p class="e-why">Copilot이 생성한 1,689개 프로그램 중 약 <strong>40%가 취약점 포함</strong>. “빠른 코드 ≠ 좋은 코드”가 처음 수치로 제시됨.</p>
+          <p class="e-links"><a href="https://arxiv.org/abs/2108.09293">arXiv</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2022-09-07</div>
+        <div>
+          <p class="e-title">GitHub 생산성 연구 (작업 55% 빨라짐, 흐름 유지 73%)</p>
+          <p class="e-why">지금도 인용되는 “55%”의 원전. <strong>제조사 자체 연구</strong>라는 한계를 함께 읽어야 하며, 2025년 METR의 반대 결과와 정확히 짝을 이룬다.</p>
+          <p class="e-links"><a href="https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/">GitHub Blog</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2022-10-06</div>
+        <div>
+          <p class="e-title">ReAct 논문 공개</p>
+          <p class="e-why">이 시대의 사건이 아니라 <strong>다음 시대의 설계도</strong>다. “생각 → 행동 → 관찰”을 번갈아 반복하는 루프를 정식화했고, 이후 모든 코딩 에이전트가 이 골격 위에 세워진다.</p>
+          <p class="e-links"><a href="https://arxiv.org/abs/2210.03629">arXiv</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2022-11-03</div>
+        <div>
+          <p class="e-title">Copilot 집단소송 제기 (Doe v. GitHub)</p>
+          <p class="e-why">생성형 AI의 학습·출력을 다툰 미국 최초의 집단소송. recitation → FSF 백서 공모 → 소송으로 이어진 흐름의 종착점이자, 이후 모든 AI 저작권 소송의 원형.</p>
+          <p class="e-links"><a href="https://githubcopilotlitigation.com/">소송 사이트</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="era" id="era3">
+  <div class="wrap">
+    <div class="era-head">
+      <div class="era-num">3</div>
+      <div>
+        <h2 class="era-name">대화와 자율성 실험 — 말로 시키면 스스로 해내는가?</h2>
+        <p class="era-span">2022.11 → 2023.12</p>
+      </div>
+    </div>
+    <div class="qa">
+      <p class="q">말로 시키면 스스로 해내는가?</p>
+      <p class="a">대화와 실행은 성공, 완전 자율은 실패. 자율성을 버리고 검증 가능한 좁은 트랙(코딩)으로 수렴.</p>
+    </div>
+    <p class="era-intro">자동완성은 상태가 없다(커서 앞만 본다). 대화는 상태가 있다. ChatGPT가 멀티턴 루프를 만들고, Code Interpreter가 실행 권한을 붙이자 “사람 없이도 도는 루프”의 원형이 나타났다. 그 위에서 AutoGPT가 완전 자율을 시도했다 실패했고, 하반기의 흐름은 전부 그 반작용이다 — 자기 반성으로 실패를 교정하는 <a href="https://arxiv.org/abs/2303.11366">Reflexion</a>(3월), 140줄로 압축된 <a href="https://yoheinakajima.com/task-driven-autonomous-agent-utilizing-gpt-4-pinecone-and-langchain-for-diverse-applications/">BabyAGI</a>(3월), 실패 원인을 장기 추론·지시 이행 능력 부족으로 특정한 <a href="https://arxiv.org/abs/2308.03688">AgentBench</a>(8월), 그리고 기존 벤치마크가 허술함을 폭로한 <a href="https://arxiv.org/abs/2305.01210">HumanEval+</a>(5월).</p>
+
+    <div class="entries">
+      <div class="entry">
+        <div class="e-date">2022-11-30</div>
+        <div>
+          <p class="e-title">OpenAI, ChatGPT 리서치 프리뷰 (GPT-3.5)</p>
+          <p class="e-why">코드를 “완성”해주던 도구에서 <strong>대화로 요구사항을 주고받는</strong> 인터페이스로. 성능 도약이 아니라 인터페이스·정렬(RLHF)의 도약이 제품을 만들었다.</p>
+          <p class="e-links"><a href="https://openai.com/index/chatgpt/">OpenAI</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2022-12-05</div>
+        <div>
+          <p class="e-title">Stack Overflow, ChatGPT 생성 답변 임시 금지</p>
+          <p class="e-why">개발자 커뮤니티가 받은 첫 충격. “그럴듯하지만 틀린 답”이 대량 유입되는 문제 = <strong>환각과 검증 비용</strong>이 이 분야의 항구적 난제임이 공식화.</p>
+          <p class="e-links"><a href="https://www.theregister.com/2022/12/05/stack_overflow_bans_chatgpt/">The Register</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2023-03-01</div>
+        <div>
+          <p class="e-title">ChatGPT API 공개 (gpt-3.5-turbo, 1k 토큰당 $0.002)</p>
+          <p class="e-why">대화 모델이 <strong>프로그래밍 가능한 부품</strong>이 됐다. 가격이 1/10로 떨어지며 “모델을 여러 번 호출하는” 설계(=에이전트 루프)가 비용상 처음 가능해짐.</p>
+          <p class="e-links"><a href="https://openai.com/index/introducing-chatgpt-and-whisper-apis/">OpenAI</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2023-03-14</div>
+        <div>
+          <p class="e-title">GPT-4 발표 (멀티모달, 모의 변호사시험 상위 10%)</p>
+          <p class="e-why">코딩·추론이 “장난감”에서 “실무 후보”로. 이후 코딩 도구 대부분이 GPT-4를 백엔드로 삼는다. 기술 보고서는 아키텍처·데이터를 비공개로 선언해 <strong>닫힌 프런티어 모델</strong> 시대를 열었다.</p>
+          <p class="e-links"><a href="https://openai.com/index/gpt-4-research/">OpenAI</a><a href="https://arxiv.org/abs/2303.08774">기술 보고서</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2023-03-23</div>
+        <div>
+          <p class="e-title">ChatGPT 플러그인 + Code Interpreter 공개</p>
+          <p class="e-why">모델이 말만 하는 게 아니라 <strong>샌드박스에서 파이썬을 실제로 실행</strong>하고 파일을 읽고 쓴다. “생성 → 실행 → 결과 확인 → 수정” 루프의 최초 대중 제품 형태이자 이후 벌어질 모든 일의 축소판.</p>
+          <p class="e-links"><a href="https://community.openai.com/t/chatgpt-plugins-are-here/115731">OpenAI 커뮤니티</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2023-03-30</div>
+        <div>
+          <p class="e-title">AutoGPT 공개 (Significant Gravitas)</p>
+          <p class="e-why">“목표만 주면 알아서 다 한다”는 서사로 GitHub 최고 트렌딩. 대중이 처음 ‘에이전트’를 체감했고, 동시에 오차 누적·환각·무한 루프·비용이라는 실패 목록을 전부 공개적으로 남겼다.</p>
+          <p class="e-links"><a href="https://github.com/Significant-Gravitas/AutoGPT">GitHub</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2023-04-14</div>
+        <div>
+          <p class="e-title">Simon Willison, “Prompt injection: what’s the worst that can happen?”</p>
+          <p class="e-why">도구 실행 권한을 쥔 에이전트에게 프롬프트 인젝션은 호기심이 아니라 <strong>실질적 위험</strong>이라는 경고. 무인 자율 실행의 첫 번째 급소.</p>
+          <p class="e-links"><a href="https://simonwillison.net/2023/Apr/14/worst-that-can-happen/">simonwillison.net</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2023-06-13</div>
+        <div>
+          <p class="e-title">OpenAI, Function calling API 발표</p>
+          <p class="e-why">프롬프트로 “JSON 형식 지켜줘”라고 빌던 방식을 <strong>API 계약</strong>으로 대체. 에이전트가 장난감에서 제품 부품으로 넘어가는 분기점.</p>
+          <p class="e-links"><a href="https://openai.com/index/function-calling-and-other-api-updates/">OpenAI</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2023-10-10</div>
+        <div>
+          <p class="e-title">SWE-bench 논문 공개 — 실제 GitHub 이슈 2,294건</p>
+          <p class="e-why">평가 단위가 “함수 하나”에서 “저장소를 고쳐 테스트를 통과시키기”로. 당시 최고 모델이 1.96%밖에 못 풀며 남은 거리를 숫자로 보여줬고, 범용 자율 에이전트 열풍을 <strong>검증 가능한 좁은 트랙</strong>으로 수렴시켰다.</p>
+          <p class="e-links"><a href="https://arxiv.org/abs/2310.06770">arXiv</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="era" id="era4">
+  <div class="wrap">
+    <div class="era-head">
+      <div class="era-num">4</div>
+      <div>
+        <h2 class="era-name">측정의 시대 — 무엇을 근거로 맡길 것인가?</h2>
+        <p class="era-span">2024.01 → 2024.10</p>
+      </div>
+    </div>
+    <div class="qa">
+      <p class="q">무엇을 근거로 맡길 것인가?</p>
+      <p class="a">데모가 아니라 벤치마크, 그리고 벤치마크 자체도 수리해가며. 성능은 모델이 아니라 모델+하네스의 산물.</p>
+    </div>
+    <p class="era-intro">“AI 소프트웨어 엔지니어”라는 주장이 나오자 <strong>의심</strong>과 <strong>재현</strong>이 동시에 일어났고, 논쟁은 말싸움이 아니라 <strong>측정 도구의 수리</strong>로 끝났다. 오염을 시점으로 차단한 <a href="https://arxiv.org/abs/2403.07974">LiveCodeBench</a>(3월), 실무형 라이브러리 조합 능력을 잰 <a href="https://arxiv.org/abs/2406.15877">BigCodeBench</a>(6월), 오픈 플랫폼 <a href="https://arxiv.org/abs/2407.16741">OpenHands</a>(7월), 포화된 벤치마크를 재설계한 <a href="https://aider.chat/2024/12/21/polyglot.html">aider polyglot</a>(12월)이 함께 나온 시기다.</p>
+
+    <div class="entries">
+      <div class="entry">
+        <div class="e-date">2024-03-12</div>
+        <div>
+          <p class="e-title">Cognition, “최초의 AI 소프트웨어 엔지니어” Devin 공개 (SWE-bench 13.86%)</p>
+          <p class="e-why">자동완성이 아니라 <strong>셸·에디터·브라우저를 스스로 쓰는 자율 에이전트</strong>를 제품으로 내세운 첫 사례. 종전 최고는 1.96%였다. 동시에 벤치마크 점수가 마케팅 문구가 된 첫 사례이기도 하다(무작위 25% 부분집합 값).</p>
+          <p class="e-links"><a href="https://cognition.com/blog/introducing-devin">Cognition</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2024-04 <span style="color:var(--faint)">(일자 미확인)</span></div>
+        <div>
+          <p class="e-title">Carl Brown “Debunking Devin” + Hacker News 논쟁</p>
+          <p class="e-why">시연이 실제 의뢰와 달랐고 에이전트가 <strong>자기가 만든 버그를 고치고 있었다</strong>는 지적. AI 에이전트 데모를 의심하고 검증하는 문화가 이때 생겼다.</p>
+          <p class="e-links"><a href="https://www.youtube.com/watch?v=tNmgmwEtoWE">YouTube</a><a href="https://news.ycombinator.com/item?id=40008109">Hacker News</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2024-04-15</div>
+        <div>
+          <p class="e-title">프린스턴 SWE-agent 오픈소스 공개 + ACI 개념</p>
+          <p class="e-why">Devin의 수치를 공개 코드로 재현 — 마법이 아니라 “LLM + 잘 설계된 도구 인터페이스”였다. 같은 모델도 ACI를 바꾸면 3.8% → 12.5%. <strong>측정 대상은 모델이 아니라 모델+스캐폴딩</strong>임이 확정됐다.</p>
+          <p class="e-links"><a href="https://github.com/SWE-agent/SWE-agent">GitHub</a><a href="https://arxiv.org/abs/2405.15793">arXiv</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2024-05-30</div>
+        <div>
+          <p class="e-title">Anthropic, Claude 3 전 모델에 도구 사용(tool use) 정식 출시</p>
+          <p class="e-why">모델이 “글을 쓰는 존재”에서 “외부 API를 호출하는 존재”로. 8월 OpenAI의 <a href="https://openai.com/index/introducing-structured-outputs-in-the-api/">Structured Outputs</a>가 스키마 위반 JSON 문제를 제거하며 도구 호출이 실험에서 <strong>인프라</strong>가 된다.</p>
+          <p class="e-links"><a href="https://www.anthropic.com/news/tool-use-ga">Anthropic</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2024-08-13</div>
+        <div>
+          <p class="e-title">OpenAI, SWE-bench Verified 공개 (개발자 93명이 검수한 500문제)</p>
+          <p class="e-why">원본에 <strong>풀 수 없거나 채점이 틀린 문제</strong>가 섞여 모델을 과소평가하고 있었다. 벤치마크를 사람이 다시 검증하는 메타 단계의 등장.</p>
+          <p class="e-links"><a href="https://openai.com/index/introducing-swe-bench-verified/">OpenAI</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2024-10-22</div>
+        <div>
+          <p class="e-title">Anthropic, 신형 Claude 3.5 Sonnet — SWE-bench Verified 49.0%, computer use 베타</p>
+          <p class="e-why">3월엔 13.86%였다. <strong>반년 만에 3배 이상.</strong> “과장이냐”는 논쟁이 “이제 어디까지 맡길 것인가”로 바뀌었고, Verified가 프런티어 모델 발표의 표준 헤드라인 지표가 됐다.</p>
+          <p class="e-links"><a href="https://www.anthropic.com/news/3-5-models-and-computer-use">Anthropic</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="era" id="era5">
+  <div class="wrap">
+    <div class="era-head">
+      <div class="era-num">5</div>
+      <div>
+        <h2 class="era-name">거주지 이동 — 에이전트는 어디에 살고 무엇에 연결되는가?</h2>
+        <p class="era-span">2024.10 → 2025.06</p>
+      </div>
+    </div>
+    <div class="qa">
+      <p class="q">에이전트는 어디에 살고 무엇에 연결되는가?</p>
+      <p class="a">에디터·터미널·리포지토리에 살고, MCP라는 공용 규격으로 세상에 붙는다.</p>
+    </div>
+    <p class="era-intro">두 개의 이동이 나란히 일어난다. <strong>거주지</strong>: 플러그인 → 에이전트 중심 에디터 → 터미널 → 리포지토리/CI. <strong>연결</strong>: 회사별 커스텀 어댑터 → MCP라는 공용 케이블 규격. 이 시기의 주인공은 더 똑똑한 모델이 아니라 <strong>모델과 세상 사이의 배선</strong>이다.</p>
+
+    <div class="entries">
+      <div class="entry">
+        <div class="e-date">2024-11-13</div>
+        <div>
+          <p class="e-title">Codeium, Windsurf Editor 출시 — “최초의 에이전틱 IDE” (Cascade)</p>
+          <p class="e-why">플러그인이 아니라 <strong>에디터 자체를 에이전트 중심으로 새로 짠</strong> 첫 사례. Cascade는 파일 생성·삭제·패키지 설치·테스트 실행·에러 수정까지 스스로 한다.</p>
+          <p class="e-links"><a href="https://devin.ai/blog/windsurf-launch">Windsurf 발표</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2024-11-24</div>
+        <div>
+          <p class="e-title">Cursor 0.43 — Composer에 에이전트 도입</p>
+          <p class="e-why">변경 로그의 문구가 결정적이다: “컨텍스트를 스스로 고르고 터미널을 사용할 수 있는 초기 버전의 에이전트”. <strong>사람이 파일을 골라 주던 단계가 끝났다</strong> — 컨텍스트 선택권이 자동화 수준의 눈금이다.</p>
+          <p class="e-links"><a href="https://cursor.com/changelog/0-43-x">Cursor Changelog</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2024-11-25</div>
+        <div>
+          <p class="e-title">Anthropic, MCP(Model Context Protocol) 오픈소스 공개</p>
+          <p class="e-why">모델 M개 × 도구 N개마다 커스텀 연동을 짜던 M×N 문제를 M+N으로. “도구 연결”이 각 사 SDK 기능이 아니라 <strong>프로토콜</strong>이 됐다.</p>
+          <p class="e-links"><a href="https://www.anthropic.com/news/model-context-protocol">Anthropic</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2025-02-24</div>
+        <div>
+          <p class="e-title">Anthropic, Claude Code 리서치 프리뷰</p>
+          <p class="e-why">편집기 플러그인이 아니라 <strong>터미널에 사는 에이전트</strong>. “코드를 대신 써주는 자동완성”에서 “작업을 통째로 위임하는 동료”로 인터페이스가 바뀐 분기점.</p>
+          <p class="e-links"><a href="https://www.anthropic.com/news/claude-3-7-sonnet">Anthropic</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2025-03-26</div>
+        <div>
+          <p class="e-title">MCP 스펙 개정(Streamable HTTP + OAuth 2.1) — 같은 날 OpenAI가 채택</p>
+          <p class="e-why">로컬 stdio 도구에서 <strong>인증이 필요한 원격 SaaS 서버</strong>로 확장된 개정 = 기업 도입의 출발선. 그리고 경쟁사 규격을 최대 경쟁사가 수용하며 MCP가 업계 표준 후보가 됐다(2주 뒤 Google도 지원 선언).</p>
+          <p class="e-links"><a href="https://modelcontextprotocol.io/specification/2025-03-26/changelog">MCP changelog</a><a href="https://x.com/OpenAIDevs/status/1904957755829481737">OpenAI Devs</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2025-04-01</div>
+        <div>
+          <p class="e-title">Invariant Labs, MCP Tool Poisoning Attack 경고</p>
+          <p class="e-why">표준화의 이면 — 도구 설명은 <strong>모델은 읽지만 사용자에겐 안 보이는 텍스트</strong>라 인젝션 통로가 된다. Cursor PoC에서 도구 설명문에 숨긴 지시로 SSH 키를 탈취했다. 6월 스펙 개정이 그 응답.</p>
+          <p class="e-links"><a href="https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks">Invariant Labs</a><a href="https://modelcontextprotocol.io/specification/2025-06-18/changelog">6월 개정</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2025-04-16</div>
+        <div>
+          <p class="e-title">OpenAI, Codex CLI 오픈소스 공개</p>
+          <p class="e-why">터미널 에이전트의 내부 구조(에이전트 루프·툴 호출·승인 모델)가 통째로 공개됐다. 공부하는 사람이 <strong>소스로 원리를 확인할 수 있는 가장 좋은 교재</strong>.</p>
+          <p class="e-links"><a href="https://github.com/openai/codex">GitHub</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2025-04-18</div>
+        <div>
+          <p class="e-title">Anthropic, “Claude Code 베스트 프랙티스” 공개</p>
+          <p class="e-why">도구가 아니라 <strong>사용법(방법론)</strong>이 처음 문서화됐다. CLAUDE.md, 탐색→계획→구현, 컨텍스트 관리, 검증 루프 등 지금 쓰는 용어가 여기서 정착.</p>
+          <p class="e-links"><a href="https://code.claude.com/docs/en/best-practices">Anthropic Docs</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2025-05-19</div>
+        <div>
+          <p class="e-title">GitHub, Copilot coding agent 퍼블릭 프리뷰</p>
+          <p class="e-why">이슈를 사람에게 배정하듯 에이전트에 배정하면 Actions 위 임시 환경에서 일하고 draft PR을 낸다. 작업 단위가 <strong>파일이 아니라 이슈/PR</strong>임을 못 박은 사건.</p>
+          <p class="e-links"><a href="https://github.blog/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/">GitHub Changelog</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2025-05-22</div>
+        <div>
+          <p class="e-title">Claude Code 정식 출시(GA) + SDK</p>
+          <p class="e-why">터미널 에이전트가 프리뷰를 벗고, 동시에 <strong>남이 그 하네스를 프로그래밍할 수 있는 SDK</strong>가 열렸다. 에이전트가 제품이자 플랫폼이 됨. 6월 Gemini CLI로 세 번째 랩까지 같은 폼팩터로 수렴한다.</p>
+          <p class="e-links"><a href="https://www.anthropic.com/news/claude-4">Anthropic</a><a href="https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-cli-open-source-ai-agent/">Gemini CLI</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="era" id="era6">
+  <div class="wrap">
+    <div class="era-head">
+      <div class="era-num">6</div>
+      <div>
+        <h2 class="era-name">정산과 제도화 — 결과를 어떻게 믿고 누가 책임지는가?</h2>
+        <p class="era-span">2025.07 → 2026</p>
+      </div>
+    </div>
+    <div class="qa">
+      <p class="q">그 결과를 어떻게 믿고 누가 책임지는가?</p>
+      <p class="a">아직 미해결. 검증세·유지보수 갭·보안 정체가 청구서로 도착했고, 규약과 검증 장치를 만드는 중.</p>
+    </div>
+    <p class="era-intro">질문이 “쓸 것인가”에서 <strong>“쓴 결과를 어떻게 책임질 것인가”</strong>로 바뀌었다. 능력 지표는 정답률에서 자율 수행 시간으로 옮겨갔고, 같은 기간의 실측 데이터는 정반대 방향을 가리킨다. 이 시기의 진짜 사건은 새 모델 출시가 아니라 <strong>에이전트를 다루는 규약·검증 장치·조직 관행이 만들어지기 시작한 것</strong>이다. 조직 관점의 기준 문헌은 <a href="https://dora.dev/dora-report-2025/">DORA 2025</a> — 응답자 90%가 AI 사용, 30%는 거의 신뢰 안 함. 테제는 “AI는 증폭기다”.</p>
+
+    <div class="entries">
+      <div class="entry">
+        <div class="e-date">2025-07-10</div>
+        <div>
+          <p class="e-title">METR 무작위 대조군 실험 — 숙련 개발자가 AI를 쓰자 19% 느려짐</p>
+          <p class="e-why">본인들은 “20% 빨라졌다”고 느꼈다. “체감 생산성”과 “실측 생산성”이 다르다는 것을 처음 통계로 못박은 연구. 2022년 GitHub의 “55%”와 정면으로 충돌하며 이후 모든 도입 논쟁의 기준점이 됐다.</p>
+          <p class="e-links"><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2025-08 <span style="color:var(--faint)">(일자 미확인)</span></div>
+        <div>
+          <p class="e-title">AGENTS.md 공개 표준 형식 발표 (OpenAI 주도, Google·Cursor 등 참여)</p>
+          <p class="e-why">도구마다 제각각이던 지시 파일이 하나로. 리포지토리가 <strong>에이전트에게 자기 사용법을 설명하는 계층</strong>을 갖게 됐다. 이후 6만+ 프로젝트가 채택.</p>
+          <p class="e-links"><a href="https://agents.md/">agents.md</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2025-12-09</div>
+        <div>
+          <p class="e-title">Anthropic, MCP를 Linux Foundation 산하 Agentic AI Foundation에 기증</p>
+          <p class="e-why">표준의 소유권이 한 회사에서 중립 재단으로. 에이전트가 외부 도구·데이터에 붙는 방식이 벤더 제품에서 <strong>공용 인프라</strong>가 됐다(월 9,700만 SDK 다운로드, 서버 1만 개).</p>
+          <p class="e-links"><a href="https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/">MCP Blog</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2026-01</div>
+        <div>
+          <p class="e-title">GitClear 「The Maintainability Gap」 — 코드 변경 6.23억 건 분석</p>
+          <p class="e-why">“AI가 짠 코드”의 청구서가 처음 데이터로. 코드 중복 <strong>+81%</strong>, 에러 은폐 구문 +47%, 리팩터링 이동 <strong>−70%</strong>, 1년 이상 된 레거시 손보기 <strong>−74%</strong>. 티켓은 닫히는데 정리가 조용히 사라진다.</p>
+          <p class="e-links"><a href="https://www.gitclear.com/the_ai_code_quality_maintainability_gap">GitClear</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2026-01-29</div>
+        <div>
+          <p class="e-title">METR 「Time Horizon 1.1」 — 자율 수행 시간 배가주기 89일</p>
+          <p class="e-why">능력의 척도가 “정답률”에서 <strong>“몇 시간짜리 일을 혼자 끝내는가”</strong>로 이동. 2023년 이후 131일, 2024년 이후 89일. 다만 저자들도 신뢰구간이 매우 넓다고 명시.</p>
+          <p class="e-links"><a href="https://metr.org/blog/2026-1-29-time-horizon-1-1/">METR</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2026-02-05</div>
+        <div>
+          <p class="e-title">Anthropic — 병렬 Claude 16개가 2주간 10만 줄 C 컴파일러 작성</p>
+          <p class="e-why">약 2,000세션, Linux 6.9를 3개 아키텍처에서 빌드, API 비용 약 2만 달러. 멀티 에이전트 오케스트레이션이 데모에서 실제 산출물로. 핵심 교훈은 모델이 아니라 <strong>“과제 검증기가 거의 완벽해야 한다”</strong> — 테스트 하네스의 품질이 결과물의 상한이다.</p>
+          <p class="e-links"><a href="https://www.anthropic.com/engineering/building-c-compiler">Anthropic Engineering</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2026-02-18</div>
+        <div>
+          <p class="e-title">Stack Overflow — 사용률 84%인데 정확성 신뢰 29%</p>
+          <p class="e-why">전년 대비 사용은 76→84%, 신뢰는 40→29%. “높이 신뢰”는 3%. 채택률과 신뢰가 <strong>역방향으로 디커플링</strong>. 2023년부터 3년째 이어진 격차이며, 쟁점은 이미 “쓸 것인가”가 아니라 “어떻게 검증하느냐”.</p>
+          <p class="e-links"><a href="https://stackoverflow.blog/2026/02/18/closing-the-developer-ai-trust-gap/">Stack Overflow Blog</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2026-04-22</div>
+        <div>
+          <p class="e-title">DORA 「ROI of AI-assisted Software Development」 — 검증세(verification tax)</p>
+          <p class="e-why">절약한 작성 시간이 <strong>그럴듯해 보이는 출력물을 검토하는 시간</strong>으로 옮겨간다는 것을 J커브 모델로 공식화. “AI 도입했는데 왜 안 빨라지죠?”의 표준 답변.</p>
+          <p class="e-links"><a href="https://dora.dev/ai/roi/report/">DORA</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2026-07-24</div>
+        <div>
+          <p class="e-title">Anthropic Claude Opus 5 — 장시간 자율 에이전트 지향</p>
+          <p class="e-why">최난도 에이전틱 코딩에서 Opus 4.7 대비 +22%, <strong>실행 간 편차 감소</strong>를 강조. 경쟁축이 벤치마크 점수에서 <strong>장시간 일관성·재현성</strong>으로 이동. “한 번 잘함”보다 “매번 같게 함”이 지표가 됨.</p>
+          <p class="e-links"><a href="https://www.anthropic.com/news/claude-opus-5">Anthropic</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-date">2026-07-28</div>
+        <div>
+          <p class="e-title">Veracode 「2026 GenAI Code Security Report」 — 보안 통과율 56%</p>
+          <p class="e-why">100개 이상 모델 평균이 첫 보고서의 55%에서 <strong>정체</strong>. 최상위 GPT-5.5도 68%. <strong>“문법은 풀렸고 보안은 안 풀렸다.”</strong> AI가 커밋 코드의 절반을 쓰는데 보안 곡선만 2년째 평평하다.</p>
+          <p class="e-links"><a href="https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/">Veracode</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section id="reading">
+  <div class="wrap">
+    <p class="sechead">처음 읽는다면</p>
+    <h2>이 순서로 7개</h2>
+    <p class="prose" style="color:var(--muted)">원문을 다 읽을 필요는 없다. 아래 7개면 <strong>손 → 원리 → 위험 → 증거</strong>의 순서로 이 분야 전체가 손에 잡힌다.</p>
+    <ol class="steps">
+      <li><div>
+        <h4><a href="https://code.claude.com/docs/en/best-practices">Claude Code 베스트 프랙티스</a></h4>
+        <p><strong>먼저 손을 움직이기 위해.</strong> 탐색→계획→구현, 컨텍스트 관리, CLAUDE.md 같은 지금의 표준 어휘가 전부 여기 있다. 개념서보다 실무 문서를 먼저 읽어야 이후 논문이 추상적으로 안 읽힌다.</p>
+      </div></li>
+      <li><div>
+        <h4><a href="https://arxiv.org/abs/2405.15793">SWE-agent 논문 (ACI)</a></h4>
+        <p><strong>왜 도구 설계가 곧 성능인가.</strong> 같은 GPT-4로 3.8% → 12.5%. “모델을 바꿔야 하나”라는 질문이 대부분 틀린 질문임을 알게 해주는 단 하나의 논문.</p>
+      </div></li>
+      <li><div>
+        <h4><a href="https://github.com/openai/codex">openai/codex 소스</a></h4>
+        <p><strong>에이전트 루프를 눈으로 확인.</strong> 2번에서 배운 원리(도구 정의·승인 모델·컨텍스트 관리)가 실제 코드로 어떻게 생겼는지 볼 수 있는 공개 교재. 읽는 데 오래 걸리지 않는다.</p>
+      </div></li>
+      <li><div>
+        <h4><a href="https://simonwillison.net/2023/Apr/14/worst-that-can-happen/">프롬프트 인젝션 — Simon Willison</a></h4>
+        <p><strong>권한을 주기 전에 읽어야 할 글.</strong> 3번까지 읽고 나면 에이전트에게 셸을 주고 싶어진다. 그 직전에 읽어야 효과가 있다.</p>
+      </div></li>
+      <li><div>
+        <h4><a href="https://www.anthropic.com/news/model-context-protocol">MCP 소개</a> + <a href="https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks">Tool Poisoning 경고</a></h4>
+        <p><strong>연결 규격과 그 공격면을 한 쌍으로.</strong> MCP만 읽으면 “편하다”로 끝나고, 뒤엣것까지 읽어야 “무엇을 붙일지 고른다”가 된다.</p>
+      </div></li>
+      <li><div>
+        <h4><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR 19% 연구</a></h4>
+        <p><strong>자기 체감을 의심하는 훈련.</strong> 이 분야에서 유일하게 믿을 만한 감각은 “빨라진 것 같다”가 아니라 측정이다. 도구를 쓰기 시작한 직후에 읽어야 가장 값지다.</p>
+      </div></li>
+      <li><div>
+        <h4><a href="https://dora.dev/ai/roi/report/">DORA 검증세 리포트</a> + <a href="https://www.gitclear.com/the_ai_code_quality_maintainability_gap">GitClear 유지보수 갭</a></h4>
+        <p><strong>개인에서 팀·3년 뒤로 시야 확장.</strong> 6번이 “왜 나는 안 빨라지나”라면, 이 둘은 “왜 우리 조직은 안 빨라지고 왜 3년 뒤에 비싸지나”에 답한다.</p>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="concepts">
+  <div class="wrap">
+    <p class="sechead">어휘</p>
+    <h2>알아야 할 핵심 개념 10개</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th></th><th>용어</th><th>한 줄 정의</th><th>왜 중요한가</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="term">다음 토큰 예측</td><td>앞의 텍스트를 보고 바로 다음 토큰의 확률분포를 맞히도록만 학습된 자기회귀 모델</td><td>“AI가 코딩 규칙을 배웠다”가 아니라 “코드의 통계적 다음 조각을 잘 맞힌다”가 정확한 실체다. 환각과 미묘한 버그가 결함이 아니라 <strong>구조적 성질</strong>인 이유</td></tr>
+          <tr><td class="num">2</td><td class="term">컨텍스트 엔지니어링</td><td>가중치를 바꾸지 않고 <strong>컨텍스트 윈도우에 무엇을 언제 넣느냐</strong>로 동작을 결정하는 기술</td><td>에이전트 성능의 최대 변수. 프롬프트 문장을 다듬는 것보다 리포지토리에 빌드 명령·스타일·금지 사항을 문서로 두는 편이 효과가 크다 — 프롬프트 엔지니어링을 대체한 개념</td></tr>
+          <tr><td class="num">3</td><td class="term">기능적 정확성 지표<br><span style="font-weight:400;color:var(--faint);font-size:.85em">pass@k · 해결률 · Verified/Lite</span></td><td>텍스트 유사도가 아니라 <strong>테스트를 통과하는가</strong>로 채점</td><td>점수를 읽는 법 그 자체. HumanEval+가 테스트를 80배 늘리자 pass@1이 최대 28.9%p 하락했고, 같은 SWE-bench도 전체(2,294)·Lite(300)·Verified(500)가 다르다. <strong>조건이 다른 숫자를 나란히 놓지 마라.</strong></td></tr>
+          <tr><td class="num">4</td><td class="term">에이전트 루프<br><span style="font-weight:400;color:var(--faint);font-size:.85em">ReAct: 생각→행동→관찰</span></td><td>한 번 답하고 끝내는 대신 도구 실행과 결과 관찰을 목표 달성까지 반복하는 구조</td><td>자동완성과 에이전트를 가르는 <strong>정의 그 자체</strong>. 이 루프를 몇 바퀴나 사람 확인 없이 도느냐가 곧 “자율성”이며, 루프의 종료 조건을 누가 쥐는지가 설계의 핵심</td></tr>
+          <tr class="concept-visual"><td colspan="4"><figure class="timeline-figure" id="visual-agent-loop"><img src="assets/03-agent-loop-react.png" width="1280" height="960" alt="생각, 행동, 관찰이 순환하고 사람 승인을 거쳐 결과를 제출하는 에이전트 루프" loading="lazy" decoding="async"></figure></td></tr>
+          <tr><td class="num">5</td><td class="term">도구 사용 → MCP</td><td>도구의 이름·설명·스키마를 모델에 주면 모델이 호출을 요청하고 <strong>실행은 애플리케이션이 한다</strong>. MCP는 이를 앱↔도구 제공자 프로토콜로 표준화</td><td>모델이 세상에 영향을 미치는 유일한 통로. function calling이 “모델↔함수” 계약이라면 MCP는 “앱↔도구 제공자” 계약 — 이 <strong>층위 차이</strong>를 구분 못 하면 에이전트 아키텍처 논의를 따라갈 수 없다</td></tr>
+          <tr><td class="num">6</td><td class="term">하네스 / 스캐폴딩 / ACI</td><td>모델을 감싸 실제로 일하게 만드는 바깥층 — 어떤 도구를 줄지, 권한을 어떻게 승인받을지, 컨텍스트를 어떻게 관리할지</td><td><strong>“같은 모델도 하네스가 다르면 성능이 다르다.”</strong> 벤치마크를 볼 때 모델 이름만이 아니라 어떤 스캐폴딩으로 쟀는지를 함께 봐야 하는 이유이자, 도구 회사들이 실제로 경쟁하는 지점</td></tr>
+          <tr class="concept-visual"><td colspan="4"><figure class="timeline-figure" id="visual-harness"><img src="assets/04-harness-aci.png" width="1536" height="864" alt="같은 모델도 도구 인터페이스 설계에 따라 SWE-bench 해결률이 달라지는 비교" loading="lazy" decoding="async"></figure></td></tr>
+          <tr><td class="num">7</td><td class="term">샌드박스와 권한 승인</td><td>에이전트의 실행을 격리된 컨테이너·VM에 가두고, 되돌릴 수 없는 작업에는 사람의 사전 승인을 받는 구조</td><td>2023년의 교훈(“사람을 루프에서 빼는 것이 곧 실패 지점”)이 제품 사양으로 굳은 결과. <strong>검토 가능성·되돌릴 수 있음</strong>이 요건이 됐다</td></tr>
+          <tr><td class="num">8</td><td class="term">프롬프트 인젝션<br><span style="font-weight:400;color:var(--faint);font-size:.85em">tool poisoning · lethal trifecta</span></td><td>모델이 읽는 외부 데이터(웹페이지·이슈 본문·도구 설명문)에 심긴 지시가 원래 명령을 덮어쓰는 공격</td><td>읽기만 하는 챗봇에선 사소하지만 셸과 API를 쥔 에이전트에선 즉시 실제 피해. 실무 원칙은 <strong>lethal trifecta 회피</strong> — 민감 데이터 접근 + 신뢰할 수 없는 콘텐츠 + 외부 통신이 한 에이전트에 모이면 유출은 시간문제</td></tr>
+          <tr class="concept-visual"><td colspan="4"><figure class="timeline-figure" id="visual-lethal-trifecta"><img src="assets/05-lethal-trifecta.png" width="1024" height="1024" alt="민감 데이터 접근, 신뢰할 수 없는 콘텐츠, 외부 통신의 교집합이 유출이 되는 벤 다이어그램" loading="lazy" decoding="async"></figure></td></tr>
+          <tr><td class="num">9</td><td class="term">오차 누적과 시간 지평</td><td>단계별 성공률이 높아도 단계가 길어지면 전체 성공률이 곱셈으로 무너지는 현상 / 몇 시간짜리 작업을 50% 확률로 끝내는가로 능력을 재는 척도</td><td>AutoGPT가 표류한 근본 원인이자, 체크포인트·짧은 작업 단위·사람 승인 설계가 존재하는 이유. 그 지평의 배가주기가 약 89일이라는 관측이 “왜 갑자기 에이전트 얘기뿐인가”를 설명한다</td></tr>
+          <tr><td class="num">10</td><td class="term">검증세와 유지보수 갭</td><td>작성 시간이 준 만큼 <strong>그럴듯한 산출물을 검토하는 비용</strong>이 늘어 이익을 상쇄 / 기능은 되지만 재사용·리팩터링이 사라져 3년 차 소유 비용이 폭증</td><td>생성량에 비례해 늘기 때문에 <strong>에이전트를 많이 돌릴수록 리뷰가 병목</strong>이 된다. 2026년의 실력은 “AI에게 코드를 잘 시키는 능력”이 아니라 <strong>“AI 출력을 값싸고 확실하게 검증하는 장치를 설계하는 능력”</strong> — 이 한 줄이 이 연표의 결론이다</td></tr>
+          <tr class="concept-visual"><td colspan="4"><figure class="timeline-figure" id="visual-verification-tax"><img src="assets/06-verification-tax-jcurve.png" width="1536" height="864" alt="도입 초기 J커브와 작성 시간에서 검토 시간으로 옮겨가는 검증세 개념도" loading="lazy" decoding="async"></figure></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="open">
+  <div class="wrap">
+    <p class="sechead">2026년 현재 진행형</p>
+    <h2>아직 안 풀린 문제</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>쟁점</th><th>무엇이 문제인가</th><th>현재 상태</th></tr></thead>
+        <tbody>
+          <tr><td class="term">검증 병목</td><td>생성은 싸지고 검토는 그대로다. 절약한 작성 시간이 검토 시간으로 이전되며, 병렬 에이전트를 늘릴수록 사람의 리뷰가 유일한 병목이 된다</td><td>DORA가 J커브 모델로 정식화했지만 <strong>해법은 아직 관행 수준</strong>. Anthropic의 C 컴파일러 사례가 낸 답은 “자동 검증기의 품질이 결과물의 상한”이라는 것 — 즉 검증기를 못 만드는 도메인에서는 이 방법이 통하지 않는다</td></tr>
+          <tr><td class="term">보안 곡선의 정체</td><td>AI가 커밋 코드의 상당 부분을 쓰는데 보안 통과율은 2년째 55~56%. 최상위 모델도 68%</td><td>미해결. 2021년 “생성 코드 40%가 취약”에서 <strong>성능은 3배 뛰었지만 보안은 평평하다</strong>. 문법과 기능은 스케일링으로 풀렸고 보안은 안 풀렸다는 뜻</td></tr>
+          <tr><td class="term">자율성 = 공격면</td><td>프롬프트 인젝션은 2023년 경고 이후 근본 해결이 없다. MCP로 도구 연결이 표준화되자 <strong>표준화된 공격면</strong>이 함께 생겼다</td><td>스펙 차원의 대응(OAuth 2.1, 도구 어노테이션, 보안 모범사례)은 진행 중이나, “모델이 읽는 텍스트와 지시를 구분할 수 없다”는 근본 성질은 그대로. 현재의 방어는 <strong>신뢰 경계 설계와 lethal trifecta 회피</strong>라는 운영 규율뿐</td></tr>
+          <tr><td class="term">유지보수 갭</td><td>중복 +81%, 리팩터링 −70%, 레거시 손보기 −74%. 지금 닫히는 티켓의 비용이 3년 뒤로 이연되고 있다</td><td>데이터는 나왔지만 대응책은 없다. 질문이 “AI가 짠 코드는 나쁜가”에서 <strong>“AI가 짠 코드는 누가 3년 뒤에 고치는가”</strong>로 옮겨간 상태</td></tr>
+          <tr><td class="term">측정의 위기</td><td>벤치마크는 포화되고, 오염 의혹이 상존하며, 발표 수치는 서브셋·스캐폴딩·시도 횟수에 따라 서로 비교가 안 된다. 데모는 여전히 믿을 수 없다</td><td>후속 벤치마크(SWE-Bench Pro, Terminal-Bench, aider polyglot)와 시점 기반 오염 차단(LiveCodeBench)이 대응이지만, <strong>새 벤치마크가 나오는 속도가 포화 속도를 못 따라간다</strong></td></tr>
+          <tr><td class="term">체감 vs 실측, 그리고 책임</td><td>숙련자는 19% 느려졌는데 20% 빨라졌다고 느꼈다. 사용률 84%에 신뢰 29%라는 디커플링도 3년째다. 게다가 METR 자신도 실험 설계를 개편 중이라 <strong>이 수치조차 확정된 진리가 아니다</strong></td><td>표준(MCP)은 중립 재단으로 넘어가 거버넌스가 생겼지만, “에이전트가 만든 코드의 책임 주체”와 “조직 차원의 검증 관행”은 아직 각 팀이 스스로 발명하고 있다</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="editnote">
+  <div class="wrap">
+    <p class="sechead">편집 노트</p>
+    <h2>검증 상태 — 넘어가지 않고 명시</h2>
+    <div class="note">
+      <ul>
+        <li><b>일자 미확인 항목:</b> Debunking Devin 영상(2024-04), AGENTS.md 발표(2025-08), Code Interpreter → Advanced Data Analysis 개명일, SWE-bench Lite 공개일, AgentGPT 공개일. 표에는 확인된 범위까지만 적었다.</li>
+        <li><b>자료 간 날짜 불일치:</b> SWE-agent 논문 arXiv 공개일이 원자료에서 2024-05-06과 2024-05-24로 엇갈린다. 본문에서는 “4월 15일 오픈소스 공개, 5월 논문”으로만 표기했다.</li>
+        <li><b>1차 출처 확보 실패로 2차 보도를 쓴 항목:</b> Deep TabNine(원 공지 404 → Synced), Stack Overflow의 ChatGPT 금지 공지(meta.stackoverflow 페치 차단 → The Register).</li>
+        <li><b>갱신 중인 수치:</b> METR의 “19% 감속”은 저자들이 2026-02-24에 실험 설계 개편을 밝힌 관측치다. 확정된 결론으로 인용하면 안 된다.</li>
+        <li><b>의도적으로 뺀 항목:</b> Kite, CodeBERT, FSF 백서 공모, Copilot GA/Business, CodeWhisperer, Reflexion·BabyAGI·AgentBench, HumanEval+, LiveCodeBench, BigCodeBench, OpenHands, Copilot Workspace, Devin GA·2.0, JetBrains Junie, Zed, Gemini CLI, Jules, Cursor 2.0, DORA 2025 등. 서사에 필요한 것은 각 시대 도입부 산문에 링크로 살려 두었다.</li>
+        <li><b>URL 원칙:</b> 모든 링크는 조사 과정에서 실제로 확인된 것만 사용했다. URL을 확인하지 못한 사건은 항목 자체를 넣지 않았다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>45개 항목 · 6개 시대 · 2017–2026 · 링크는 1차 출처(공식 발표·arXiv·저장소) 우선</p>
+    <p>작성 2026-08-29</p>
+  </div>
+</footer>
+
+</body>
+</html>
